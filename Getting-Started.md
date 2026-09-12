@@ -1,104 +1,64 @@
 # Getting Started
 
-## Installing
+## Import and activate
 
-### Windows, macOS and Linux
+1. Download `Andys_Smart_Tool_Swapper_0.2.3.mcaddon` from the [official CurseForge project page](https://www.curseforge.com/minecraft-bedrock/addons/andys-smart-tool-swapper).
+2. Open the `.mcaddon` with Minecraft Bedrock and wait for both packs to import.
+3. Create a world or edit the intended existing world.
+4. Activate **Andy's Smart Tool Swapper [BP]** under Behavior Packs.
+5. Confirm **Andy's Smart Tool Swapper [RP]** is active under Resource Packs.
 
-1. Download the `.mcaddon`.
-2. Double-click it. Minecraft opens and imports both packs.
-3. Edit your world → **Behavior Packs** → activate **Andy's Smart Tool Swapper [BP]**. The Resource Pack is applied automatically, because the two packs depend on each other.
+The two packs depend on each other, so activating either one activates the other.
 
-### Android and iOS
+**Android and iOS:** download the `.mcaddon`, open or share it to Minecraft, allow both packs to import, then activate them on the intended world.
 
-Download the `.mcaddon` to your device and open it with Minecraft from your downloads or Files app, then activate the Behavior Pack in your world settings.
+**Consoles:** consoles cannot import add-on files directly. Import and activate the add-on on a Windows or mobile device, upload that prepared world to a Realm, and join the Realm from the console.
 
-### Consoles
+## First configuration
 
-Consoles cannot import add-on files directly. Join a Realm or server where the add-on is already active, or apply it to a world from a phone, tablet or PC signed in to the same account and open that world on the console.
+**No configuration is required before first use.** Every option already sits on its recommended setting, and every gear-menu toggle at world creation is off by default — where "off" always means the normal, recommended behaviour.
 
-### Realms and dedicated servers
+If you want to set world defaults before entering, use the gear icon beside the pack in the world editor. Otherwise just play.
 
-Upload the world with both packs already active, or install both packs on the server and list them in `world_behavior_packs.json` and `world_resource_packs.json`. See [Dedicated Servers](Dedicated-Servers) for configuration.
+## Controls
 
-## Nothing needs configuring
+There is nothing to press. Swapping is automatic and follows what you *do*:
 
-Every gear-menu toggle is off by default, and off always means the recommended behaviour. You can set world defaults from the gear icon beside the pack before you enter, but you do not have to.
+1. **Start breaking a block.** The tool that suits it comes to hand.
+2. **Keep going.** The tool keeps up as the material changes — stone → gravel → dirt → log → stone — without releasing the button.
+3. **Stop.** Whatever you were holding returns within about half a second.
+4. **Hold sneak** to pause the swapper entirely. Release to resume. This is your manual override and it needs no menu.
 
----
+To change anything, rename a **Stick** at an Anvil:
 
-## The two control sticks
+| Renamed to | Opens | Who |
+| --- | --- | --- |
+| `SwapperControl` | Your personal settings, the Mark-a-tool page, and the "Why did it pick that tool?" report | Any player |
+| `AdminSwapperControl` | The world settings and Teach Smart Tool Swapper | Operators only |
 
-The add-on adds **no items and no blocks**. Both menus open from a plain stick renamed on an anvil.
+The name is matched **exactly, including capital letters**. `swappercontrol` and `Swapper Control` will not work — this is by far the most common way players get it wrong. Full details on the [Features and Configuration](Features-and-Configuration) page.
 
-The name is what the add-on looks for, so it must match **exactly**, capital letters included. `swappercontrol` and `Swapper Control` will not work.
+Inside a menu: a button acts immediately and redraws the page with the new value; **Back** returns to the previous page; the red **Close** button closes the menu; and **Escape** closes the whole menu from any depth.
 
-### `SwapperControl` — your own settings
+## Console and server notes
 
-![Renaming a stick to SwapperControl on an anvil](https://raw.githubusercontent.com/CharlesJGantt/Andys-Smart-Tool-Swapper/main/images/swappercontrol-anvil.png)
+On a Realm or dedicated server the add-on behaves identically, with one addition: every setting has a **per-player** version, so three players on one world can run it three different ways. The world owner decides whether players may change their own.
 
-Anyone can make one. Put a stick in an anvil, type `SwapperControl`, take the result, and use it.
+A Bedrock Dedicated Server configures everything from the console rather than a form — the gear icon lives on the *client's* world-settings screen, which a headless server never opens. Start with:
 
-It opens:
+```
+scriptevent andy_sts:status
+scriptevent andy_sts:help
+```
 
-- your ten personal settings
-- **Mark a tool** — Preferred, Normal or Never auto-select, per individual item
-- **Why did it pick that tool?** — the full decision report
+The full command surface is on the [Admin and Operator Guide](Admin-and-Operator-Guide) page.
 
-### `AdminSwapperControl` — the world settings
+## Calibration or first-run behavior
 
-![Renaming a stick to AdminSwapperControl on an anvil](https://raw.githubusercontent.com/CharlesJGantt/Andys-Smart-Tool-Swapper/main/images/adminswappercontrol-anvil.png)
+On your first join you get a single chat message explaining the renamed Stick. That is the only automatic message the add-on sends, it appears once per player, and an operator can switch it off.
 
-Same process, different name. **Operators only** — for anyone else it politely refuses rather than doing nothing silently.
+Nothing else happens on first load. There is no scan, no migration, and no world edit — the add-on stores its settings on the world and its tool marks on the items themselves, so it is safe to add to an existing world at any point.
 
-It opens the six world-setting pages, Teach Smart Tool Swapper, and the option to clear the operator override.
+## A good first session
 
-### Why a renamed stick
-
-There is no recipe to unlock, nothing to craft, nothing to lose on death, and nothing that stops working if you add the pack to a world that already exists. It also means the add-on introduces no item that could ever clash with another pack.
-
-The trade is one anvil use and one experience level. Andy's Selective Grief Protection uses the same mechanism for `PlayerGriefControl` and `AdminGriefControl`.
-
----
-
-## Your first five minutes
-
-1. **Enter the world holding anything at all.** A torch, a stack of stone, an empty hand.
-2. **Start breaking a block.** The tool that suits it comes to hand. Break it. Whatever you were holding comes back.
-3. **Mine forward through mixed ground.** Stone, gravel, dirt, a mineshaft log — the tool keeps up as the material changes, without you releasing the button.
-4. **Hold sneak.** Everything pauses. Release it and it resumes. That is your override for the times you know better.
-5. **Rename a stick to `SwapperControl`** and look around the menu.
-
----
-
-## Moving around the menus
-
-- **A button** does what it says immediately, then redraws the page with the new value showing.
-- **Back** (grey, at the bottom of a sub-page) returns to the previous page.
-- **Close** (red, at the bottom of both main menus) closes the menu entirely.
-- **Escape** closes the whole menu from wherever you are, however deep in.
-
----
-
-## The four questions worth answering early
-
-**Hotbar or whole inventory?** Hotbar only is faster and never moves anything. Whole inventory reaches a tool you left in row three, borrows it into your hand, and puts your layout back afterwards.
-
-**Which strategy?** Balanced suits most players. Preserve Valuable Gear is for anyone who hates spending an enchanted pickaxe on cobblestone. Fastest is for strip mining. Lowest Adequate Tier is for the very frugal.
-
-**Respect Current or Smart?** Respect Current never overrides a Fortune or Silk Touch tool you deliberately picked up. Smart instead chooses the enchantment each block deserves. Both are reasonable; Respect Current is safer if you often switch enchantments by hand.
-
-**Combat swap?** Off by default. Turn it on only if you want weapons handled too. Combat Lock works either way and is worth leaving on.
-
-All four are explained fully in [Player Settings](Player-Settings).
-
----
-
-## A good first tweak
-
-Turn on **Action-bar note on every swap** for your first session. It prints the chosen tool and the reason it won just above your hotbar, so you can see exactly what the engine is doing and why. Most people switch it off once they trust it.
-
----
-
-## Turning it off
-
-Set **Smart Tool Swapper** to Off in your own settings, or as an operator use `scriptevent andy_sts:off` for the whole world. Nothing is left behind — your inventory and any borrowed tool are restored first.
+Turn on **Action-bar note on every swap** in `SwapperControl` for your first hour. It prints the chosen tool and the reason it won just above your hotbar — `Iron Pickaxe (has Fortune)` — so you can see exactly what the engine is thinking. Most people switch it off once they trust it, which is why it is off by default.

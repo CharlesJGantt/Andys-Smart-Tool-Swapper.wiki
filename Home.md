@@ -1,65 +1,27 @@
-# Andy's Smart Tool Swapper
+<p align="center">
+  <img src="https://raw.githubusercontent.com/CharlesJGantt/Andys-Smart-Tool-Swapper/main/Andys-Smart-Tool-Swapper-Hero-16x9-FINAL.png" alt="Andy's Smart Tool Swapper" width="100%">
+</p>
 
-**Not just the right tool — the right tool for the drop you want.**
+# Andy's Smart Tool Swapper Wiki
 
-![Andy's Smart Tool Swapper](https://raw.githubusercontent.com/CharlesJGantt/Andys-Smart-Tool-Swapper/main/Andys-Smart-Tool-Swapper-Hero-16x9-FINAL.png)
+**Current version:** 0.2.3
 
-Intelligent automatic tool switching for Minecraft Bedrock. Start breaking a block and the tool that suits it comes to hand. Stop, and whatever you were holding comes straight back.
+Every other automatic tool switcher for Bedrock answers *what category of tool breaks this block?* Andy's Smart Tool Swapper answers a harder question: *of everything you are carrying right now, which exact tool belongs in your hand for this exact block, given what you actually want out of it?* Diamond ore gets your Fortune pickaxe rather than just "a pickaxe". A spawner gets Silk Touch. A pickaxe two hits from breaking gets skipped. A 3×3 Hammer never gets equipped by surprise. Start breaking something and the right tool comes to hand; stop, and whatever you were holding comes straight back.
 
-Most tool switchers answer *what category of tool breaks this block?* This one answers *of everything you are carrying, which exact tool should be in my hand for this exact block, given what I want out of it?*
+## In this wiki
 
-| | A basic tool switcher | Smart Tool Swapper |
-|---|---|---|
-| Diamond ore | a pickaxe | your Fortune III pickaxe |
-| A spawner | a pickaxe | your Silk Touch pickaxe |
-| Dirt | a shovel | a shovel |
-| A pickaxe about to break | equipped anyway | skipped |
-| A 3×3 Hammer | equipped, eight blocks gone | left alone |
-| Done mining | still holding the pickaxe | back to your torch |
+- **[Getting Started](Getting-Started)** — install, activate, and see the feature working for the first time.
+- **[Features and Configuration](Features-and-Configuration)** — every mechanic, setting, and default, in depth.
+- **[Admin and Operator Guide](Admin-and-Operator-Guide)** — the world-owner/Op menu, dedicated-server console commands, and how to disable anything your world or server policy doesn't allow.
+- **[Marking Tools and Custom Tools](Marking-Tools-and-Custom-Tools)** — Preferred/Never marks on individual items, and teaching the engine a third-party tool.
+- **[How Selection Works](How-Selection-Works)** — the decision engine explained, so nothing it does is ever a mystery.
+- **[Compatibility and Troubleshooting](Compatibility-and-Troubleshooting)** — supported versions/platforms and symptom → fix entries.
+- **[License and Creator Permissions](License-and-Creator-Permissions)** — what players, servers, and content creators may do.
 
----
+## Reporting a problem
 
-## This guide
+Open an issue on the [CurseForge project page](https://www.curseforge.com/minecraft-bedrock/addons/andys-smart-tool-swapper) or the [add-on's GitHub repository](https://github.com/CharlesJGantt/Andys-Smart-Tool-Swapper/issues). Include the details listed on the [Compatibility and Troubleshooting](Compatibility-and-Troubleshooting) page — especially the output of **Why did it pick that tool?**, which usually contains the whole answer.
 
-| Page | What it covers |
-|---|---|
-| **[Getting Started](Getting-Started)** | Installing, the two control sticks, and your first five minutes |
-| **[Player Settings](Player-Settings)** | Every option in the `SwapperControl` menu, what it does, and when to change it |
-| **[Admin and World Settings](Admin-and-World-Settings)** | Every option in the `AdminSwapperControl` menu, and the world-creation gear toggles |
-| **[Marking Tools and Custom Tools](Marking-Tools-and-Custom-Tools)** | Preferred / Never marks, and teaching the engine a third-party tool |
-| **[How Selection Works](How-Selection-Works)** | The decision engine, block-by-block, so nothing is a mystery |
-| **[Dedicated Servers](Dedicated-Servers)** | Every console command, with worked configurations |
-| **[Compatibility and Troubleshooting](Compatibility-and-Troubleshooting)** | Versions, other add-ons, and what to check when something surprises you |
-| **[License and Creator Permissions](License-and-Creator-Permissions)** | What you may do with the add-on |
+## Support AndyTheMakerMC
 
----
-
-## At a glance
-
-| | |
-|---|---|
-| Minimum Bedrock | 1.26.30 |
-| Experiments | None required |
-| Cheats | Not required |
-| Achievements | Fully compatible — verified in game |
-| Graphics | Standard and Vibrant Visuals |
-| Multiplayer | Yes, with per-player settings |
-| Dedicated servers | Yes, fully configurable from the console |
-| Dependencies | None |
-| Items or blocks added | **None** — the menus open from a renamed stick |
-
----
-
-## The three things worth knowing first
-
-**It follows what you do, not where you look.** No swapping based on whatever drifts across your crosshair. A swap begins when you actually start breaking something, and the tool then keeps up as the material changes — a tunnel of stone, gravel, dirt and a mineshaft log flows through pickaxe, shovel, shovel and axe without you releasing the button.
-
-**It borrows, it does not take over.** Whatever you were holding comes back when you stop.
-
-**Fortune and Silk Touch are decisions, not decoration.** By default, a tool you deliberately picked up is never swapped away. See [How Selection Works](How-Selection-Works).
-
----
-
-## What it deliberately does not do
-
-No auto-totem, no auto-armor, no Elytra deployment, no stack refill, no inventory sorting, no general survival automation. It is a tool-selection engine and it stays one. Those jobs belong to add-ons built for them — see the companion table in [Compatibility and Troubleshooting](Compatibility-and-Troubleshooting).
+My Minecraft Bedrock add-ons are free to download and use. If Andy's Smart Tool Swapper has been useful, you can help fund continued development, testing, documentation, and new add-ons through [Buy Me a Coffee](https://www.buymeacoffee.com/AndyTheMakerMC) or a direct donation through [Stripe](https://buy.stripe.com/4gM4gz0qu0xwgxw0IfcMM00) — or via [Ko-fi](https://ko-fi.com/andythemaker), [Patreon](https://www.patreon.com/cw/AndyTheMakerMC), or [GitHub Sponsors](https://github.com/sponsors/CharlesJGantt); never required, always appreciated. Visit [AndyTheMakerMC.xyz](https://andythemakermc.xyz/) for the rest of the add-on collection, join the [Discord](https://discord.gg/KVFNHf67Y) or [Facebook Group](https://www.facebook.com/groups/1728623358327048), and follow **@AndyTheMakerMC** for new releases and development updates.
